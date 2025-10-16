@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Medical Thermography – IRIS XP Imaging System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:700,900|Roboto:400,500,700" rel="stylesheet">
+    <style>
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            font-family: 'Roboto', Arial, sans-serif;
+            background: #121426;
+            color: #eaeaea;
+            line-height: 1.7;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        nav {
+            position: fixed; top: 0; left: 0; width: 100%;
+            background: rgba(11, 15, 25, 0.98);
+            box-shadow: 0 3px 32px rgba(0,255,255,0.09);
+            backdrop-filter: blur(8px);
+            display: flex; align-items: center; /* Justify left only title */
+            padding: 22px 72px; z-index: 10;
+            letter-spacing: 0.02em;
+        }
+        .nav-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.05rem;
+            font-weight: 900;
+            color: #10e7e1; 
+            letter-spacing: 1.5px;
+            text-shadow: 0 0 24px rgba(0,255,255,0.14);
+        }
+        /* Remove nav-links styles, as not needed */
+        .section { 
+            display: flex; align-items: center; justify-content: center;
+            min-height: 92vh; padding: 148px 0 76px 0;
+        }
+        .card {
+            background: linear-gradient(132deg, #161d32 70%, #181e50 100%);
+            border: 1px solid rgba(60, 90, 150, 0.19);
+            border-radius: 19px;
+            box-shadow: 0 15px 60px 0 rgba(10, 220, 250, 0.11);
+            display: flex; align-items: center;
+            max-width: 1180px; width: 94vw;
+            padding: 68px 54px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: floatin 0.8s cubic-bezier(0.62,0.16,0.04,1.00);
+        }
+        @keyframes floatin { from{opacity:0;transform:translateY(38px);} to{opacity:1;transform:translateY(0);} }
+        .card:hover { 
+            transform: scale(1.015) translateY(-2px); 
+            box-shadow: 0 0 60px rgba(10,255,255,0.18); 
+        }
+        .image1, .image2, .image3, .image4, .image5, .image6, .image7, .image_instrumentation, .image_advantages {
+            border-radius: 15px; 
+            box-shadow: 0 12px 38px rgba(14,255,255,0.16);
+            max-width: 330px; min-width: 210px; margin-right: 60px;
+            transition: transform .18s;
+        }
+        .image2, .image3, .image5, .image6, .image7, .image_instrumentation, .image_advantages { max-width: 370px; margin-left: 40px; margin-right: 0; }
+        .image1:hover, .image2:hover, .image3:hover, .image4:hover, .image5:hover, .image6:hover, .image7:hover, .image_instrumentation:hover, .image_advantages:hover {
+            transform: scale(1.06) rotate(-2.3deg); 
+            box-shadow: 0 0 38px #10e7e1cc;
+        }
+        .main-content { flex: 1; text-align: left; }
+        .main-title {
+            font-family: 'Montserrat', Arial, sans-serif;
+            font-size: 2.7rem; font-weight: 900; letter-spacing: 2px;
+            margin-bottom: 36px; color: #10e7e1;
+            text-shadow: 0 0 18px #10e7e155;
+        }
+        .author { font-size: 1.3rem; color: #f2c045; font-family: 'Montserrat'; font-weight: 700; margin-bottom: 11px; letter-spacing: 1px;}
+        .department { font-size: 1.07rem; color: #bed1e0; margin-bottom: 13px; letter-spacing: .7px;}
+        .slide-title {
+            font-size: 2.15rem; font-family: 'Montserrat'; font-weight: 900; color: #13c2e2;
+            margin-bottom: 24px; letter-spacing: 1px; text-shadow:0 0 5px #10e7e155;
+        }
+        .subtitle {
+            font-size: 1.12rem; color: #ffd369; margin-bottom: 10px; font-weight:700; letter-spacing:.5px;
+        }
+        .points { font-size: 1.16rem; color: #deefff; margin-left: 13px; }
+        .points li { margin-bottom: 14px; transition: color 0.15s;}
+        .points li:before { content:"• "; color:#10e7e1; font-weight:900;}
+        .points li:hover { color: #10e7e1;}
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 24px 0 0 0;
+            background: #fff;
+            border-radius: 7px;
+            overflow: hidden;
+            box-shadow: 0 4px 32px #10e7e1aa;
+        }
+        th, td {
+            font-family: 'Montserrat', Arial, sans-serif;
+            padding: 18px 14px;
+            text-align: left;
+            font-size: 1.16rem;
+        }
+        th {
+            background: #383c42;
+            color: #fff;
+            font-size: 1.18rem;
+            letter-spacing: .7px;
+            border-bottom: 2px solid #fff;
+        }
+        tr:not(:first-child) {
+            background: #ededed;
+            color: #242424;
+        }
+        td {
+            color: #2c2c2c;
+            border-bottom: 1px solid #e4e4e4;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+        .ref-title {
+            text-align: center;
+            font-size: 3.3rem;
+            font-weight: bold;
+            margin-top: 36px;
+            margin-bottom: 44px;
+            letter-spacing: 1.5px;
+            color: #fff;
+        }
+        .refs-list {
+            font-size: 1.65rem;
+            margin: 0 auto 72px auto;
+            max-width: 1100px;
+            color: #fff;
+        }
+        .refs-list span.journal {
+            font-style: italic;
+        }
+        .refs-list span.vol {
+            font-style: italic;
+        }
+        .refs-list li {
+            margin-bottom: 38px;
+            line-height: 1.4;
+        }
+        @media(max-width: 900px) {
+            nav { flex-direction: column; padding: 16px 16px; }
+            .nav-title { margin-bottom: 0; margin-top: 0;}
+            .card { flex-direction: column; padding: 35px 13px;}
+            .image1, .image2, .image3, .image4, .image5, .image6, .image7, .image_instrumentation, .image_advantages {
+                margin: 0 0 28px 0; max-width: 90vw;
+            }
+            .image2, .image3, .image5, .image6, .image7, .image_instrumentation, .image_advantages { margin: 28px 0 0 0; }
+            .main-title, .slide-title { text-align: center; }
+            .author, .department { text-align: center;}
+            table { font-size: 0.96rem; }
+            .ref-title { font-size: 2.15rem; }
+            .refs-list { font-size: 1.1rem;}
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav>
+        <div class="nav-title">IRIS XP Medical Thermography</div>
+    </nav>
+
+    <!-- Section 1: Home -->
+    <div class="section" id="home">
+        <div class="card">
+            <img src="image1.jpg" alt="System and Logo" class="image1">
+            <div class="main-content">
+                <div class="main-title">MEDICAL THERMOGRAPHY –<br>IRIS XP IMAGING SYSTEM</div>
+                <div class="author">INDIERA MURUGAN</div>
+                <div class="department">Department Of Biomedical Engineering</div>
+            </div>
+        </div>
+    </div>
+    <!-- Section 2: Overview -->
+    <div class="section" id="overview">
+        <div class="card">
+            <div class="main-content">
+                <div class="slide-title">What is Medical Thermography?</div>
+                <ul class="points">
+                    <li>Non-invasive infrared imaging system capturing subtle heat patterns from the human body.</li>
+                    <li>Reveals temperature variations on the skin surface—key to diagnosing physiological changes early.</li>
+                </ul>
+            </div>
+            <img src="image2.jpg" alt="Thermography Example" class="image2">
+        </div>
+    </div>
+    <!-- Section 3: Infrared System -->
+    <div class="section" id="system">
+        <div class="card">
+            <div class="main-content">
+                <div class="slide-title">The IRIS-XP Imaging System</div>
+                <ul class="points">
+                    <li>Detects minute infrared rays, converting them into vibrant digital thermographic images.</li>
+                    <li>Reveals physiological changes and metabolic processes invisible with standard modalities.</li>
+                    <li>Acts as a powerful adjunct to MRI, CT, Ultrasound, and X-ray, adding critical data without radiation exposure.</li>
+                </ul>
+            </div>
+            <img src="image3.jpg" alt="Infrared Thermographic Imaging" class="image3">
+        </div>
+    </div>
+    <!-- Section 4: Advantages -->
+    <div class="section" id="advantages">
+        <div class="card">
+            <div class="main-content">
+                <div class="slide-title">Why Choose Medical Thermography?</div>
+                <ul class="points">
+                    <li>No risk, no radiation—safe for pregnancy and infants</li>
+                    <li>Non-invasive, no pain or discomfort</li>
+                    <li>Objective and quantitative measurement of pain</li>
+                    <li>Detects abnormalities before conventional symptoms emerge</li>
+                    <li>Monitors healing and treatment progress visually</li>
+                    <li>Helps differentiate real pain from malingering</li>
+                </ul>
+            </div>
+            <img src="image4.jpg" alt="Advantages slide" class="image4">
+        </div>
+    </div>
+    <!-- Section 5: History & Evolution -->
+    <div class="section" id="history">
+        <div class="card">
+            <img src="image5.jpg" alt="Short History slide" class="image5">
+            <div class="main-content">
+                <div class="slide-title">Thermography: Evolving with Science</div>
+                <ul class="points">
+                    <li><b>1950:</b> First thermal images used in medical diagnosis.</li>
+                    <li><b>1960-80:</b> Breakthroughs in breast cancer and vascular diagnostics.</li>
+                    <li><b>Post-2000's:</b> AI-driven analysis and digital sensors—unprecedented accuracy.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <!-- Section 6: IRIS XP Benefits -->
+    <div class="section" id="IRISXP">
+        <div class="card">
+            <img src="image6.jpg" alt="What is IRIS-XP slide" class="image6">
+            <div class="main-content">
+                <div class="slide-title">IRIS XP – FDA/CE Approved</div>
+                <ul class="points">
+                    <li>Captures sensitive thermal changes, identifies pain regions and physiological irregularities with precision.</li>
+                    <li>Diagnoses Neuropathy, Breast Cancer, Inflammation, Circulatory Disorders—cases often missed by CT or MRI.</li>
+                    <li>100% safe and non-invasive imaging—no radiation, no compromise.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <!-- Section 7: Working Mechanism (Simplified) -->
+    <div class="section" id="mechanism">
+        <div class="card">
+            <div class="main-content">
+                <div class="slide-title" style="color:#fff; margin-bottom:16px; text-shadow:none;">WORKING MECHANISM <span style="color:#ffd369;">(SIMPLIFIED)</span></div>
+                <div class="subtitle" style="font-size:1.26rem;color:#10e7e1; margin-bottom:23px;">HOW IRIS XP WORKS:</div>
+                <ul class="points" style="color:#eaeaea;">
+                    <li>The sensor converts IR radiation &rarr; electrical signals.</li>
+                    <li>Signals processed by software &rarr; color-coded thermograms.</li>
+                    <li>Hotter areas (<span style="color:#ffd369;">red/yellow</span>) = inflammation or high blood flow.</li>
+                    <li>Cooler areas (<span style="color:#10e7e1;">blue/green</span>) = poor circulation or nerve damage.</li>
+                </ul>
+            </div>
+            <img src="image.jpg" alt="Thermogram Working Mechanism" class="image6" style="max-width:370px; border:2px solid #fff;box-shadow:0 0 38px #10e7e188;">
+        </div>
+    </div>
+    <!-- Section 8: Instrumentation and Main Components -->
+    <div class="section" id="instrumentation">
+        <div class="card">
+            <div class="main-content">
+                <div class="slide-title" style="color:#fff; margin-bottom:16px; text-shadow:none;">INSTRUMENTATION</div>
+                <div class="subtitle" style="font-size:1.26rem;color:#10e7e1; margin-bottom:23px;">MAIN COMPONENTS OF IRIS XP:</div>
+                <ul class="points" style="color:#eaeaea; margin-top:0;">
+                    <li>Infrared detector (microbolometer): Detects thermal radiation.</li>
+                    <li>Optical lens system: Focuses IR rays.</li>
+                    <li>Signal processor: Converts analog to digital.</li>
+                    <li>Display &amp; software interface: Displays thermograms.</li>
+                    <li>Calibration unit: Maintains accuracy.</li>
+                    <li>Computer system: Data storage &amp; analysis.</li>
+                </ul>
+            </div>
+            <img src="image_instrumentation.jpg" alt="Components slide image" class="image_instrumentation" style="max-width:370px; border:2px solid #fff;box-shadow:0 0 38px #10e7e188;">
+        </div>
+    </div>
+    <!-- Section 9: Advantages Table -->
+    <div class="section" id="advantagesTable">
+        <div class="card" style="flex-direction: column; align-items: flex-start;">
+            <div class="main-content" style="width: 100%;">
+                <div class="slide-title" style="color:#fff;margin-bottom:24px;text-shadow:none; text-align:center;">
+                    ADVANTAGES
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>FEATURE</th>
+                            <th>IRIS XP (THERMOGRAPHY)</th>
+                            <th>CONVENTIONAL IMAGING</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Radiation exposure</td>
+                            <td>None</td>
+                            <td>High (X-ray, CT)</td>
+                        </tr>
+                        <tr>
+                            <td>Contact with body</td>
+                            <td>No</td>
+                            <td>Yes (Ultrasound, MRI)</td>
+                        </tr>
+                        <tr>
+                            <td>Detects functional changes</td>
+                            <td>Yes</td>
+                            <td>Mostly structural</td>
+                        </tr>
+                        <tr>
+                            <td>Real-time results</td>
+                            <td>Yes</td>
+                            <td>Sometimes delayed</td>
+                        </tr>
+                        <tr>
+                            <td>Portability</td>
+                            <td>High</td>
+                            <td>Moderate to low</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section: Application (ADDED SECTION for your image.jpg) -->
+    <div class="section" id="application">
+        <div class="card" style="flex-direction: column; align-items: flex-start; width:100%;">
+            <div class="main-content" style="width:100%;">
+                <div class="slide-title" style="color:#fff;margin-bottom:24px;text-shadow:none; text-align:center;">
+                    APPLICATION
+                </div>
+                <img src="image.jpg" alt="Thermographic Application Results" style="display:block; margin:auto; width:95%; max-width:1100px; border-radius:14px; box-shadow:0 0 28px #10e7e199;">
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 10: References -->
+    <div class="section" id="references">
+        <div class="card" style="flex-direction: column; align-items: flex-start; width:100%;">
+            <div class="main-content" style="width:100%;">
+                <div class="ref-title">REFERENCES</div>
+                <ol class="refs-list">
+                    <li>
+                        Medi-Core: IRIS XP Thermography System &ndash; [https://medi-core.com/en/thermography/iris-xp.html](https://medi-core.com/en/thermography/iris-xp.html)
+                    </li>
+                    <li>
+                        Lahiri, B. B., <b>Bagavathiappan, S.</b>, Jayakumar, T., &amp; Philip, J. (2012). Medical applications of infrared thermography: a review.
+                        <span class="journal">Infrared physics &amp; technology</span>, <span class="vol">55(4)</span>, 221-235.
+                    </li>
+                    <li>
+                        Ring, E. F. J. (1998). Progress in the measurement of human body temperature.
+                        <span class="journal">IEEE Engineering in Medicine and Biology Magazine</span>, <span class="vol">17(4)</span>, 19-24.
+                    </li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
